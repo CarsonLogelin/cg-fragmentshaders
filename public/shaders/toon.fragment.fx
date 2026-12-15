@@ -12,5 +12,9 @@ out vec4 FragColor;
 
 void main() {
     // Color
-    FragColor = texture(image, model_uv);
+    vec4 color = texture(image, model_uv);
+    color.w = round(color.w * 4.0) / 4.0;
+    color.x = round(color.x * 4.0) / 4.0;
+    color.y = round(color.y * 4.0) / 4.0;
+    FragColor = color;
 }

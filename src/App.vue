@@ -37,7 +37,7 @@ let data = reactive({
 function createShaderMaterial(shader, scene) {
     let material = new ShaderMaterial(shader, scene, BASE_URL + 'shaders/' + shader, {
         attributes: ['position', 'uv'],
-        uniforms: ['worldViewProjection'],
+        uniforms: ['worldViewProjection', 'time'],
         samplers: ['image']
     }, false);
     material.backFaceCulling = false;
@@ -128,6 +128,7 @@ onMounted(() => {
 
     // Associate a Babylon Render Engine to it.
     const engine = new Engine(data.gl);
+    let time = 0.0;
 
     // Create our first scene.
     data.scene = new Scene(engine);
@@ -187,6 +188,9 @@ onMounted(() => {
 
     // Animation function - called before each frame gets rendered
     data.scene.onBeforeRenderObservable.add(() => {
+        time += engine.getDeltaTime() / 1000.0;
+        console.log(time);
+        data.materials.ripple.setFloat('time', time);
         if (data.filter !== rect.material.name) {
             rect.material = data.materials[data.filter];
         }
